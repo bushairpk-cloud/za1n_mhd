@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070914" />
+  <title>ZAIN AI</title>
+  <style>
+    :root { color-scheme: dark; --cyan:#00f5ff; --pink:#ff2bd6; --purple:#8b5cf6; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:#eefcff;
+      font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;
+      background:radial-gradient(ellipse at 15% 10%,#17204b 0,transparent 38%),
+                 radial-gradient(ellipse at 85% 80%,#32113f 0,transparent 35%),#070914;
+    }
+    .shell { width:min(960px,94vw); margin:0 auto; min-height:100vh; display:flex; flex-direction:column; padding:28px 0 22px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 4px 22px; }
+    .brand { display:flex; align-items:center; gap:13px; }
+    .orb { width:44px;height:44px;border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink)); box-shadow:0 0 22px #00f5ff88,0 0 42px #ff2bd655; }
+    h1 { margin:0; font-size:clamp(24px,4vw,34px); letter-spacing:4px; text-shadow:0 0 16px #00eaff88; }
+    .sub { color:#8da9c7; font-size:12px; letter-spacing:2px; margin-top:4px; }
+    .status { border:1px solid #00f5ff55; color:#8dfaff; padding:8px 12px; border-radius:30px; font-size:12px; white-space:nowrap; box-shadow:0 0 14px #00f5ff18; }
+    .panel { flex:1; min-height:480px; display:flex; flex-direction:column; border:1px solid #54eaff33; border-radius:22px; overflow:hidden; background:#090e20c9; box-shadow:0 0 35px #00d9ff12,inset 0 0 35px #9c27b008; backdrop-filter:blur(12px); }
+    .welcome { padding:20px 22px; border-bottom:1px solid #5beaff22; }
+    .welcome strong { color:var(--cyan); }
+    #chat { flex:1; overflow-y:auto; padding:22px; display:flex; flex-direction:column; gap:17px; }
+    .msg { max-width:min(82%,700px); padding:13px 16px; border-radius:16px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .user { align-self:flex-end; background:linear-gradient(135deg,#123b59,#26204c); border:1px solid #00eaff66; box-shadow:0 0 17px #00eaff14; }
+    .ai { align-self:flex-start; background:#111a2d; border:1px solid #b05bff55; box-shadow:0 0 18px #a855f714; }
+    .tag { display:block; font-size:10px; letter-spacing:1.7px; color:#8ca7c4; margin-bottom:5px; }
+    .composer { display:flex; gap:10px; padding:16px; border-top:1px solid #5beaff22; background:#080d1c; }
+    textarea { flex:1; min-height:52px; max-height:150px; resize:vertical; border:1px solid #00eaff55; border-radius:14px; background:#0b1427; color:white; padding:15px; font:inherit; outline:none; }
+    textarea:focus { border-color:var(--cyan); box-shadow:0 0 15px #00eaff25; }
+    button { border:0; border-radius:14px; padding:0 22px; color:#041018; font-weight:800; letter-spacing:1px; cursor:pointer; background:linear-gradient(120deg,var(--cyan),#7c7bff,var(--pink)); box-shadow:0 0 18px #00eaff55; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .foot { color:#607b9c; font-size:11px; text-align:center; padding-top:14px; }
+    @media(max-width:600px){ .shell{padding-top:12px}.status{display:none}#chat{padding:14px}.msg{max-width:94%}.composer{padding:10px}button{padding:0 15px} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="orb"></div><div><h1>ZAIN AI</h1><div class="sub">YOUR NEON INTELLIGENCE</div></div></div>
+      <div class="status">● AI SYSTEM READY</div>
+    </header>
+    <section class="panel">
+      <div class="welcome"><strong>Welcome to Zain AI.</strong> Ask questions, learn, create, code, brainstorm, and explore.</div>
+      <div id="chat" aria-live="polite">
+        <div class="msg ai"><span class="tag">ZAIN AI</span>Hello! I'm Zain AI. What would you like to do today?</div>
+      </div>
+      <form class="composer" id="chatForm">
+        <textarea id="prompt" placeholder="Message Zain AI..." rows="1" aria-label="Message Zain AI"></textarea>
+        <button id="sendBtn" type="submit">SEND ↗</button>
+      </form>
+    </section>
+    <div class="foot">ZAIN AI · Powered by the OpenAI API · Keep your API key private</div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

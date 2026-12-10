@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>za1n_mhd | ID Card Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="brand-icon">Z</div>
+      <div>
+        <h1>za1n_mhd</h1>
+        <p>NEON ID CARD STUDIO <span>·</span> CREATE YOUR IDENTITY</p>
+      </div>
+      <div class="offline-pill"><i></i> OFFLINE READY</div>
+    </header>
+
+    <section class="workspace">
+      <section class="editor panel">
+        <h2><span class="heading-mark"></span> ID CARD DETAILS</h2>
+        <form id="idForm">
+          <label for="studentName">Name</label>
+          <input id="studentName" type="text" placeholder="Enter full name">
+
+          <label for="dob">Date of birth</label>
+          <input id="dob" type="date">
+
+          <label for="bloodGroup">Blood group</label>
+          <select id="bloodGroup">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            <option>Not known</option>
+          </select>
+
+          <label for="grade">Grade / Class</label>
+          <input id="grade" type="text" placeholder="e.g. Grade 8 / Class VIII">
+
+          <label for="institution">Institution name</label>
+          <input id="institution" type="text" placeholder="Enter institution name">
+
+          <label for="symbol">Institution symbol / logo</label>
+          <input id="symbol" type="file" accept="image/*">
+          <p class="hint">Select a logo image from your device. It stays on this device.</p>
+
+          <div class="color-section">
+            <h3>CUSTOMIZE ID CARD COLORS</h3>
+            <div class="color-row">
+              <label for="cardColor">Card background</label>
+              <input id="cardColor" type="color" value="#14213d">
+            </div>
+            <div class="color-row">
+              <label for="accentColor">Accent / highlight</label>
+              <input id="accentColor" type="color" value="#00eaff">
+            </div>
+            <div class="color-row">
+              <label for="textColor">Text color</label>
+              <input id="textColor" type="color" value="#f4fbff">
+            </div>
+            <button type="button" class="reset-colors" id="resetColors">Reset card colors</button>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="secondary" id="resetBtn">Clear details</button>
+            <button type="button" class="primary" id="printBtn">Print / Save PDF</button>
+          </div>
+        </form>
+        <p class="offline-note"><i></i> No internet, account, or server required.</p>
+      </section>
+
+      <section class="preview-area">
+        <div class="preview-heading">
+          <div><h2>LIVE PREVIEW</h2><p>Your card updates as you type.</p></div>
+          <span>FRONT SIDE</span>
+        </div>
+        <article class="id-card" id="idCard">
+          <div class="card-glow"></div>
+          <div class="card-topline">
+            <div class="institution-logo" id="logoBox"><span>LOGO</span></div>
+            <div class="institution-text">
+              <div class="institution-name" id="previewInstitution">INSTITUTION NAME</div>
+              <div class="card-label">IDENTITY CARD</div>
+            </div>
+          </div>
+          <div class="card-divider"></div>
+          <div class="card-body">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Person placeholder">
+                <circle cx="50" cy="32" r="18"></circle>
+                <path d="M16 91c2-22 15-34 34-34s32 12 34 34z"></path>
+              </svg>
+            </div>
+            <div class="details">
+              <div class="name" id="previewName">YOUR NAME</div>
+              <div class="detail"><span>DATE OF BIRTH</span><b id="previewDob">—</b></div>
+              <div class="detail"><span>BLOOD GROUP</span><b id="previewBlood">—</b></div>
+              <div class="detail"><span>GRADE / CLASS</span><b id="previewGrade">—</b></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span>STUDENT IDENTITY</span>
+            <span>VALID FOR CURRENT SESSION</span>
+          </div>
+        </article>
+        <p class="preview-tip">Choose your own card background, accent and text colors. Use Print / Save PDF when ready.</p>
+      </section>
+    </section>
+    <footer>za1n_mhd <span>✦</span> NEON ID CARD STUDIO <span>✦</span> WORKS OFFLINE</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
